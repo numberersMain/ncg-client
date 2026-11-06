@@ -14,50 +14,55 @@ export default async function Page({
     for (const card of cards) {
         cardList.push(<li key={card.id}>{card.name}</li>)
     }
+    const setDataTable = SetDataTable(setObj);
     return <div>
         <h1><a href="/set">⬅️</a> {setObj.name} ({setObj.code})</h1>
         <h2>Set:</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Field</th>
-                    <th>Value</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>id</td>
-                    <td>{setObj.id}</td>
-                </tr>
-                <tr>
-                    <td>name</td>
-                    <td>{setObj.name}</td>
-                </tr>
-                <tr>
-                    <td>code</td>
-                    <td>{setObj.code}</td>
-                </tr>
-                <tr>
-                    <td>icon.type</td>
-                    <td>{setObj.icon.type}</td>
-                </tr>
-                <tr>
-                    <td>author</td>
-                    {setObj.author ? (
-                        <td>{setObj.author}</td>
-                    ) : <span>n/A</span>}
-                </tr>
-                <tr>
-                    <td>copyright</td>
-                    {setObj.copyright ? (
-                        <td>{setObj.copyright}</td>
-                    ) : <span>n/A</span>}
-                </tr>
-            </tbody>
-        </table>
+        {setDataTable}
         <h2>Cards:</h2>
         <ul>
             {cardList}
         </ul>
     </div>
+}
+
+function SetDataTable(setObj: Set) {
+    return <table>
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>id</td>
+                <td>{setObj.id}</td>
+            </tr>
+            <tr>
+                <td>name</td>
+                <td>{setObj.name}</td>
+            </tr>
+            <tr>
+                <td>code</td>
+                <td>{setObj.code}</td>
+            </tr>
+            <tr>
+                <td>icon.type</td>
+                <td>{setObj.icon.type}</td>
+            </tr>
+            <tr>
+                <td>author</td>
+                {setObj.author ? (
+                    <td>{setObj.author}</td>
+                ) : <span>n/A</span>}
+            </tr>
+            <tr>
+                <td>copyright</td>
+                {setObj.copyright ? (
+                    <td>{setObj.copyright}</td>
+                ) : <span>n/A</span>}
+            </tr>
+        </tbody>
+    </table>;
 }
