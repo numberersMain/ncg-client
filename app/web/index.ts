@@ -21,3 +21,7 @@ export async function loadCardsFromSet(set:string):Promise<Card[]> {
     const response:AxiosResponse = await axios.get(serverUrl + "card/set/" + encodeURI(set) + "/");
     return response.data;
 }
+export async function loadCard(set:string, card:string):Promise<Card> {
+    const response:AxiosResponse = await axios.get(serverUrl + "card/set/" + encodeURI(set) + "/" + encodeURI(card) + "/");
+    return response.data;
+}
