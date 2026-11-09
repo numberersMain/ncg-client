@@ -1,4 +1,4 @@
-import axios, { AxiosResponse } from "axios";
+import axios, { AxiosError, AxiosHeaders, AxiosResponse } from "axios";
 import { Deck } from "../types/deck";
 import { Set } from "../types/set";
 import { Card } from "../types/card";
@@ -24,4 +24,15 @@ export async function loadCardsFromSet(set:string):Promise<Card[]> {
 export async function loadCard(set:string, card:string):Promise<Card> {
     const response:AxiosResponse = await axios.get(serverUrl + "card/set/" + encodeURI(set) + "/" + encodeURI(card) + "/");
     return response.data;
+}
+export async function uploadImage(set:string, card:string, image:ArrayBuffer):Promise<string> {
+    const path = serverUrl + "card/set/" + encodeURI(set) + "/" + encodeURI(card) + "/image";
+    console.log(path);
+    try {
+        const response:AxiosResponse = await axios.post(path, image, {headers: new AxiosHeaders("Content-Type: image/png")});
+        return response.data;
+    } catch (error) {
+        console.log(error.response);
+        return null;
+    }
 }
