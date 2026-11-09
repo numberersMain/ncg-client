@@ -1,0 +1,27 @@
+import { loadDeck } from "@/app/web"
+import { Deck } from "@/app/types/deck";
+import { connection } from "next/server";
+
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}) {
+    await connection();
+    const deck:Deck = await loadDeck(decodeURI((await params).id));
+    // const cards:Card[] = await loadCardsFromSet((await params).id);
+    // const cardList: JSX.Element = CardList(cards);
+    // const setDataTable = SetDataTable(deck);
+    return <div>
+        <h1><a href="/deck">⬅️</a> {deck.name} ({deck.id})</h1>
+        <h2>Deck:</h2>
+        {/*setDataTable*/}
+        <h2>Cards:</h2>
+        {/*cardList*/}
+    </div>
+}
+
+export const instant = false;
+
+
+

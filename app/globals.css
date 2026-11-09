@@ -8,13 +8,6 @@
   --accent: #ff00ff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #660066;
@@ -26,9 +19,18 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
 
+.deck {
+  width: 320px;
+  display: inline-block;
+  vertical-align: top;
+  background-color: var(--paper);
+  margin: 5px;
+  padding: 5px;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px #0009;
+}
 .set {
   width: 150px;
   display: inline-block;
@@ -38,15 +40,21 @@ body {
   padding: 5px;
   border-radius: 15px;
   box-shadow: 0 2px 8px #0009;
+  overflow: hidden;
 }
 .set svg {
   width: 20px;
   display: inline-block;
   fill: var(--foreground);
   stroke: var(--foreground);
+  margin-right: 5px;
+  vertical-align: top;
 }
 .set h2 {
   display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  vertical-align: top;
 }
 
 a {

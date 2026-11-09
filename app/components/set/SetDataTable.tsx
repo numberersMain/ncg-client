@@ -29,13 +29,13 @@ export function SetDataTable(setObj: Set) {
                 <td>author</td>
                 {setObj.author ? (
                     <td>{setObj.author}</td>
-                ) : <span>n/A</span>}
+                ) : <td>n/A</td>}
             </tr>
             <tr>
                 <td>copyright</td>
                 {setObj.copyright ? (
                     <td>{setObj.copyright}</td>
-                ) : <span>n/A</span>}
+                ) : <td>n/A</td>}
             </tr>
         </tbody>
     </table>;

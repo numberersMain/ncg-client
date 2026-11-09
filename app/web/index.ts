@@ -9,6 +9,12 @@ export async function loadDecks():Promise<Deck[]> {
     const response:AxiosResponse = await axios.get(serverUrl + "deck/");
     return response.data;
 }
+export async function loadDeck(id:string):Promise<Deck> {
+    const path = serverUrl + "deck/id/" + encodeURI(id) + "/";
+    console.log(path);
+    const response:AxiosResponse = await axios.get(path);
+    return response.data;
+}
 export async function loadSets():Promise<Set[]> {
     const response:AxiosResponse = await axios.get(serverUrl + "set/");
     return response.data;
@@ -28,11 +34,6 @@ export async function loadCard(set:string, card:string):Promise<Card> {
 export async function uploadImage(set:string, card:string, image:ArrayBuffer):Promise<string> {
     const path = serverUrl + "card/set/" + encodeURI(set) + "/" + encodeURI(card) + "/image";
     console.log(path);
-    try {
-        const response:AxiosResponse = await axios.post(path, image, {headers: new AxiosHeaders("Content-Type: image/png")});
-        return response.data;
-    } catch (error) {
-        console.log(error.response);
-        return null;
-    }
+    const response:AxiosResponse = await axios.post(path, image, {headers: new AxiosHeaders("Content-Type: image/png")});
+    return response.data;
 }

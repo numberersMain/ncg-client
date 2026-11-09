@@ -4,12 +4,14 @@ import { loadCardsFromSet, loadSet } from "@/app/web"
 import { JSX } from "react/jsx-runtime";
 import { SetDataTable } from "../../components/set/SetDataTable";
 import { CardList } from "../../components/card/CardList";
+import { connection } from "next/server";
 
 export default async function Page({
   params,
 }: {
   params: Promise<{ set: string }>
 }) {
+    await connection();
     const setObj:Set = await loadSet((await params).set);
     const cards:Card[] = await loadCardsFromSet((await params).set);
     const cardList: JSX.Element = CardList(cards);
@@ -22,6 +24,8 @@ export default async function Page({
         {cardList}
     </div>
 }
+
+export const instant = false
 
 
 
