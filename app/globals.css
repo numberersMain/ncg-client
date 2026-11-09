@@ -55,3 +55,26 @@ a {
 a:hover {
   color: var(--accent);
 }
+.card.item {
+  padding: 10px;
+  border-radius: 7px;
+  background-color: var(--paper);
+  width: 270px;
+  max-height: 95px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px #0009;
+}
+.card.item .left {
+  display: inline-block;
+  width: 210px;
+  vertical-align: top;
+}
+.card.item .right {
+  display: inline-block;
+  width: 60px;
+  vertical-align: top;
+}
+.card.item .right img {
+  width: 100%;
+}

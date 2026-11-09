@@ -12,7 +12,7 @@ export default function UploadImage(params:{card:Card}):JSX.Element {
     }
 
     return <div>
-        Load set from Scryfall:
+        Upload different image:
         <form action={upload}>
             <input type="file" name="file" />
             <button type="submit">Load</button>
