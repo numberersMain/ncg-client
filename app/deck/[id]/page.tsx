@@ -1,6 +1,7 @@
-import { loadDeck } from "@/app/web"
+import { loadDeck, loginState } from "@/app/web"
 import { Deck } from "@/app/types/deck";
 import { connection } from "next/server";
+import MainBar from "@/app/components/MainBar";
 
 export default async function Page({
   params,
@@ -13,11 +14,14 @@ export default async function Page({
     // const cardList: JSX.Element = CardList(cards);
     // const setDataTable = SetDataTable(deck);
     return <div>
-        <h1><a href="/deck">⬅️</a> {deck.name} ({deck.id})</h1>
+      <MainBar/>
+        {loginState.loggedIn ? 
+        <div><h1><a href="/deck">⬅️</a> {deck.name} ({deck.id})</h1>
         <h2>Deck:</h2>
         {/*setDataTable*/}
         <h2>Cards:</h2>
-        {/*cardList*/}
+        {/*cardList*/}</div>
+        : <span>Not logged in.</span>}
     </div>
 }
 

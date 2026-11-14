@@ -21,6 +21,29 @@ body {
   color: var(--foreground);
 }
 
+.mainbar {
+  background: var(--foreground);
+  margin: -20px -10px;
+  padding: 10px;
+  height: 54px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: var(--accent) 5px solid;
+}
+.mainbar a, .mainbar div {
+  display: inline-block;
+}
+.mainbar span {
+  color: var(--background);
+}
+.mainbar .stack * {
+  display: block;
+}
+.mainbar button {
+  height: 64px;
+  vertical-align: top;
+}
+
 .deck {
   width: 320px;
   display: inline-block;

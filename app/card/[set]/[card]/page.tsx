@@ -1,6 +1,7 @@
 import UploadImage from "@/app/components/card/UploadImage";
+import MainBar from "@/app/components/MainBar";
 import { Card } from "@/app/types/card";
-import { loadCard } from "@/app/web";
+import { loadCard, loginState, NotLoggedInError } from "@/app/web";
 import { connection } from "next/server";
 
 export default async function Page({
@@ -9,11 +10,23 @@ export default async function Page({
   params: Promise<{ set: string, card: string }>
 }) {
   await connection();
-    const card:Card = await loadCard((await params).set, (await params).card);
+    var card:Card = new Card("Not logged in", "Not logged in", "Not logged in");
+    try {
+      card = await loadCard((await params).set, (await params).card);
+    } catch (error) {
+      if (error instanceof NotLoggedInError) {
+        card = new Card(error.message, error.message, error.message);
+      }
+    }
     return <div>
-        <h1><a href={"/set/" + card.set}>⬅️</a> {card.name} ({card.id})</h1>
+      <MainBar/>
+      <h1><a href={"/set/" + card.set}>⬅️</a> {card.name} ({card.id})</h1>
+      {loginState.loggedIn ? 
+      <div>
         <UploadImage card={card}/>
         <img src={"http://2.31.152.184:3000/card/set/" + card.set + "/" + card.cardNumber + "/image"}/>
+      </div>
+        : <span>Not logged in yet.</span>}
     </div>
 }
 

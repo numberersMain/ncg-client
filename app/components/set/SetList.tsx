@@ -2,13 +2,18 @@ import { Set } from "@/app/types/set";
 import { JSX } from "react/jsx-runtime";
 import SetListElement from "./SetListElement";
 import LoadSetFromScryfall from "./LoadSetFromScryfall";
-import { loadSets } from "@/app/web";
+import { loadSets, loginState } from "@/app/web";
 
-const sets:Set[] = await loadSets();
+export default async function SetList():Promise<JSX.Element> {
+    if (!loginState.loggedIn) {
+        return <div className="list sets">
+            <h1>Sets</h1>
+            <span>Not logged in.</span>
+        </div>
+    }
 
-export default function SetList():JSX.Element {
     const setList:JSX.Element[] = [];
-    for (const set of sets) {
+    for (const set of await loadSets()) {
         setList.push(SetListElement(set));
     }
     return <div className="list sets">

@@ -1,9 +1,4 @@
-import { instance } from "../persistance/persistance.ts";
 import { Entity } from "./entity.ts";
-
-export function cardExists(set:string, cardNumber:string):boolean {
-    return instance.existsCard(set, cardNumber);
-}
 
 export interface CardIdentity {
     set:string;
@@ -38,10 +33,6 @@ export class Card extends Entity implements CardIdentity {
     super(id);
     this.set = set;
     this.cardNumber = cardNumber;
-  }
-
-  persist() {
-    return instance.storeCard(this.set, this.cardNumber, this);
   }
 
   deepReducedCopyCard():CardIdentity {
