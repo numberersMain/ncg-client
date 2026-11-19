@@ -86,26 +86,46 @@ a {
 a:hover {
   color: var(--accent);
 }
-.card.item {
+.card {
   padding: 10px;
   border-radius: 7px;
   background-color: var(--paper);
-  width: 270px;
-  max-height: 95px;
   overflow: hidden;
   margin-bottom: 10px;
   box-shadow: 0 2px 8px #0009;
 }
-.card.item .left {
+.card.item {
+  width: 270px;
+  max-height: 95px;
+}
+.card .left {
   display: inline-block;
+  vertical-align: top;
+}
+.card.item .left {
   width: 210px;
+}
+.card.detail .left {
+  width: calc(100% - 300px);
+}
+.card .right {
+  display: inline-block;
   vertical-align: top;
 }
 .card.item .right {
-  display: inline-block;
   width: 60px;
-  vertical-align: top;
+}
+.card.detail .right {
+  width: 300px;
 }
 .card.item .right img {
   width: 100%;
+}
+.card.detail th {
+  text-align: right;
+  width: 150px;
+  vertical-align: top;
+}
+.card.detail td {
+  vertical-align: top;
 }

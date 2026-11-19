@@ -10,7 +10,7 @@ export function CardListElement(card: Card): JSX.Element {
                 {card.oracleText}
             </div>
             <div className="right">
-                <img src={"http://2.31.152.184:3000/card/set/" + card.set + "/" + card.cardNumber + "/image"}/>
+                <img src={"http://2.31.152.184:3001/card/set/" + card.set + "/" + card.cardNumber + "/image"}/>
             </div>
         </div>
     </li>;
