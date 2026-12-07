@@ -93,6 +93,8 @@ a:hover {
   overflow: hidden;
   margin-bottom: 10px;
   box-shadow: 0 2px 8px #0009;
+  display: inline-block;
+  vertical-align: top;
 }
 .card.item {
   width: 270px;
@@ -128,4 +130,44 @@ a:hover {
 }
 .card.detail td {
   vertical-align: top;
+}
+.actionsContent {
+  display: inline-block;
+}
+.action {
+  background-color: var(--accent);
+  padding: 2px;
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+  display: inline-block;
+  border-radius: 50%;
+  text-align: center;
+  vertical-align: top;
+}
+.actionContainer {
+  list-style: none;
+}
+.actionsContent ul {
+  padding-left: 5px;
+}
+.widget {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  width: auto;
+  padding: 5px;
+  background-color: var(--paper);
+  border-radius: 7px;
+  box-shadow: 0 2px 8px #0009;
+}
+.widget select, .widget button {
+  display: block;
+  width: 100%;
+  font-family: inherit;
+}
+.widget button {
+  background-color: var(--accent);
+  color: var(--paper);
+  font-weight: 800;
 }

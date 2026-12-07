@@ -12,3 +12,5 @@ export default function Home() {
     <SetList/>
   </div>
 }
+
+export const instant = false

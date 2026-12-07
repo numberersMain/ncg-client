@@ -3,8 +3,10 @@ import { JSX } from "react/jsx-runtime";
 import SetListElement from "./SetListElement";
 import LoadSetFromScryfall from "./LoadSetFromScryfall";
 import { loadSets, loginState } from "@/app/web";
+import { connection } from "next/server";
 
 export default async function SetList():Promise<JSX.Element> {
+    await connection();
     if (!loginState.loggedIn) {
         return <div className="list sets">
             <h1>Sets</h1>
