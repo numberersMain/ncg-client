@@ -10,7 +10,7 @@ import { Deck } from "../types/deck";
 var callback: (deck:string) => void;
 
 function DeckSelectOption(params: {deck:Deck}):JSX.Element {
-    return <option value={params.deck.id} key={params.deck.id}>
+    return <option value={params.deck.id}>
         {params.deck.name}
     </option>
 }
@@ -19,7 +19,7 @@ export default function DeckSelector(params: {callback: (deck:string) => void, d
     callback = params.callback;
 
     const decks:Deck[] = params.decks;
-    var deckSelectionOptions = decks.map((value, index, array) => <DeckSelectOption deck={value}/>);
+    var deckSelectionOptions = decks.map((value, index, array) => <DeckSelectOption deck={value} key={value.name}/>);
 
     return <div className="selector widget" id="selector">
         <form>
