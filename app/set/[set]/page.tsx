@@ -9,6 +9,8 @@ import MainBar from "@/app/components/MainBar";
 import DeckSelector from "@/app/components/DeckSelector";
 import { Deck } from "@/app/types/deck";
 import { refresh } from "next/cache";
+import LoadSetFromScryfall from "@/app/components/set/LoadSetFromScryfall";
+import LoadCardFromScryfall from "@/app/components/card/LoadCardFromScryfall";
 
 var deckName:string = "a";
 
@@ -37,7 +39,7 @@ export default async function Page({
       try {
         deck = await loadDeck(deckName);
       } catch (error) {
-        
+
       }
       const cardList: JSX.Element = CardList(cards, deck);
       const setDataTable = SetDataTable(setObj);
@@ -46,6 +48,7 @@ export default async function Page({
         <h2>Set:</h2>
         {setDataTable}
         <h2>Cards:</h2>
+        <LoadCardFromScryfall set={(await params).set}/>
         {cardList}
       </div>;
     }
