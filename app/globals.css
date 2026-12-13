@@ -99,6 +99,10 @@ a:hover {
 .card.item {
   width: 270px;
   max-height: 95px;
+  transition: max-height 0.3s 0.5s;
+}
+.card.item:hover {
+  max-height: 500px;
 }
 .card .left {
   display: inline-block;
@@ -120,7 +124,7 @@ a:hover {
 .card.detail .right {
   width: 300px;
 }
-.card.item .right img {
+.card.detail .right img, .card.item .right img {
   width: 100%;
 }
 .card.detail th {
@@ -170,4 +174,13 @@ a:hover {
   background-color: var(--accent);
   color: var(--paper);
   font-weight: 800;
+}
+.zone {
+  display: inline-block;
+  width: 300px;
+  vertical-align: top;
+  list-style: none;
+}
+.zoneContainer {
+  width: 1200px;
 }

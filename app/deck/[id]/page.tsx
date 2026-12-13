@@ -2,6 +2,7 @@ import { loadDeck, loginState } from "@/app/web"
 import { Deck } from "@/app/types/deck";
 import { connection } from "next/server";
 import MainBar from "@/app/components/MainBar";
+import Zone from "@/app/components/deck/Zone";
 
 export default async function Page({
   params,
@@ -16,11 +17,18 @@ export default async function Page({
     return <div>
       <MainBar/>
         {loginState.loggedIn ? 
-        <div><h1><a href="/deck">⬅️</a> {deck.name} ({deck.id})</h1>
-        <h2>Deck:</h2>
-        {/*setDataTable*/}
-        <h2>Cards:</h2>
-        {/*cardList*/}</div>
+        <div>
+          <h1><a href="/deck">⬅️</a> {deck.name} ({deck.id})</h1>
+          <h2>Deck:</h2>
+          {/*setDataTable*/}
+          <h2>Cards:</h2>
+          <div className="zoneContainer">
+            <Zone name="Mainboard" cwas={deck.mainboard}/>
+            <Zone name="Commanders" cwas={deck.commanders}/>
+            <Zone name="Companions" cwas={deck.companions}/>
+            <Zone name="Sideboard" cwas={deck.sideboard}/>
+          </div>
+        </div>
         : <span>Not logged in.</span>}
     </div>
 }
