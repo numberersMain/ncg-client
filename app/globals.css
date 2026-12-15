@@ -104,6 +104,10 @@ a:hover {
 .card.item:hover {
   max-height: 500px;
 }
+.card.item.selected {
+  border: var(--accent) 5px solid;
+  padding: 5px
+}
 .card .left {
   display: inline-block;
   vertical-align: top;
@@ -184,7 +188,7 @@ a:hover {
 .zoneContainer {
   width: 1200px;
 }
-.amtChip {
+.amtChip, .moveHere {
   font-family: inherit;
   font-size: 10px;
   margin: 0 3px 0 0px;

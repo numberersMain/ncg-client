@@ -1,12 +1,13 @@
 "use server"
 
+import { CardSelection, setCardSelection } from "@/app/deck/[id]/page";
 import { Card } from "@/app/types/card";
 import { Deck } from "@/app/types/deck";
 import { addCardToDeck, removeCardFromDeck } from "@/app/web";
 import { refresh } from "next/cache";
 import { JSX } from "react";
 
-export async function AmountCardListElement(props: {card: Card, amount: number, deck: Deck, zone: string}): Promise<JSX.Element> {
+export async function AmountCardListElement(props: {card: Card, amount: number, deck: Deck, zone: string, cardSelection:CardSelection}): Promise<JSX.Element> {
     "use server";
 
     async function set4 (event) {
@@ -33,9 +34,25 @@ export async function AmountCardListElement(props: {card: Card, amount: number, 
         refresh();
     }
 
+    async function selectCard (event) {
+        "use server";
+        setCardSelection({
+            zone: props.zone,
+            set: props.card.set,
+            card: props.card.cardNumber,
+            amount: props.amount
+        });
+        refresh();
+    }
+
+    var cardClassName = "card item";
+    if (props.cardSelection?.zone == props.zone && props.cardSelection.set == props.card.set && props.cardSelection.card == props.card.cardNumber) {
+        cardClassName += " selected"
+    }
+
     return <li key={props.card.id} className="cardListEntry">
         <div className="actionGrouper">
-            <div className="card item">
+            <div className={cardClassName} onClick={selectCard}>
                 <div className="left">
                     <button className="amtChip set4" onClick={set4}>4</button>
                     <button className="amtChip min1" onClick={minus1}>-1</button>

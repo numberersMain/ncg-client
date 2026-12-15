@@ -4,8 +4,8 @@ import { Set } from "../types/set";
 import { Card } from "../types/card";
 import User from "../types/user";
 
-// const serverUrl:string = "http://2.31.152.184:3001/";
-const serverUrl:string = "http://localhost:3001/";
+ const serverUrl:string = "http://2.31.152.184:3001/";
+// const serverUrl:string = "http://localhost:3001/";
 export class NotLoggedInError extends Error {
 
 }
