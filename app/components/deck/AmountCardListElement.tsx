@@ -2,16 +2,47 @@
 
 import { Card } from "@/app/types/card";
 import { Deck } from "@/app/types/deck";
-import { addCardToDeck } from "@/app/web";
+import { addCardToDeck, removeCardFromDeck } from "@/app/web";
+import { refresh } from "next/cache";
 import { JSX } from "react";
 
-export async function AmountCardListElement(props: {card: Card, amount: number}): Promise<JSX.Element> {
+export async function AmountCardListElement(props: {card: Card, amount: number, deck: Deck, zone: string}): Promise<JSX.Element> {
     "use server";
+
+    async function set4 (event) {
+        "use server";
+        addCardToDeck(props.deck.id, props.card.set, props.card.cardNumber, 4 - props.amount, props.zone);
+        refresh();
+    }
+
+    async function minus1 (event) {
+        "use server";
+        removeCardFromDeck(props.deck.id, props.card.set, props.card.cardNumber, 1, props.zone);
+        refresh();
+    }
+
+    async function plus1 (event) {
+        "use server";
+        addCardToDeck(props.deck.id, props.card.set, props.card.cardNumber, 1, props.zone);
+        refresh();
+    }
+
+    async function deleteAll (event) {
+        "use server";
+        removeCardFromDeck(props.deck.id, props.card.set, props.card.cardNumber, props.amount, props.zone);
+        refresh();
+    }
+
     return <li key={props.card.id} className="cardListEntry">
         <div className="actionGrouper">
             <div className="card item">
                 <div className="left">
-                    {props.amount}x <a href={"/card/" + props.card.set + "/" + props.card.cardNumber}>{props.card.name}</a> ({props.card.set}/{props.card.cardNumber})
+                    <button className="amtChip set4" onClick={set4}>4</button>
+                    <button className="amtChip min1" onClick={minus1}>-1</button>
+                    <span className="amtChip">{props.amount}x ({props.card.set}/{props.card.cardNumber})</span>
+                    <button className="amtChip pls1" onClick={plus1}>+1</button>
+                    <button className="amtChip delt" onClick={deleteAll}>x</button>
+                    <br/><a href={"/card/" + props.card.set + "/" + props.card.cardNumber}>{props.card.name}</a>
                     <hr/>
                     {props.card.oracleText}
                 </div>

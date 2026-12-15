@@ -23,10 +23,10 @@ export default async function Page({
           {/*setDataTable*/}
           <h2>Cards:</h2>
           <div className="zoneContainer">
-            <Zone name="Mainboard" cwas={deck.mainboard}/>
-            <Zone name="Commanders" cwas={deck.commanders}/>
-            <Zone name="Companions" cwas={deck.companions}/>
-            <Zone name="Sideboard" cwas={deck.sideboard}/>
+            <Zone name="Mainboard" cwas={deck.mainboard} deck={deck} zone="main"/>
+            <Zone name="Commanders" cwas={deck.commanders} deck={deck} zone="cmdr"/>
+            <Zone name="Companions" cwas={deck.companions} deck={deck} zone="cmp"/>
+            <Zone name="Sideboard" cwas={deck.sideboard} deck={deck} zone="side"/>
           </div>
         </div>
         : <span>Not logged in.</span>}

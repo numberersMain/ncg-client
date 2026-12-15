@@ -4,8 +4,8 @@ import { Set } from "../types/set";
 import { Card } from "../types/card";
 import User from "../types/user";
 
-const serverUrl:string = "http://2.31.152.184:3001/";
-// const serverUrl:string = "http://localhost:3001/";
+// const serverUrl:string = "http://2.31.152.184:3001/";
+const serverUrl:string = "http://localhost:3001/";
 export class NotLoggedInError extends Error {
 
 }
@@ -122,6 +122,20 @@ export async function addCardToDeck(deck:string, set:string, card:string, amount
         console.log(path);
         try {
             const response:AxiosResponse = await axios.post(path, null, getToken());
+            return response.data;
+        } catch (error) {
+            handleAxiosError(error);
+        }
+    } else {
+        throw notLoggedIn;
+    }
+}
+export async function removeCardFromDeck(deck:string, set:string, card:string, amount:number, board:string):Promise<string> {
+    if (loginState.loggedIn) {
+        const path = serverUrl + "deck/" + encodeURI(deck) + "/card/set/" + encodeURI(set) + "/" + encodeURI(card) + "/delete/" + encodeURI("" + amount) + "/" + encodeURI(board);
+        console.log(path);
+        try {
+            const response:AxiosResponse = await axios.delete(path, getToken());
             return response.data;
         } catch (error) {
             handleAxiosError(error);
