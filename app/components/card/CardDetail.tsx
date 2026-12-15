@@ -32,6 +32,7 @@ export function CardDetail(params: {card: Card}): JSX.Element {
                     {params.card.power ? TableLine("Power", params.card.power.toString()) : <tr/>}
                     {params.card.startingLoyalty ? TableLine("Starting Loyalty", params.card.startingLoyalty.toString()) : <tr/>}
                     {params.card.toughness ? TableLine("Toughness", params.card.toughness.toString()) : <tr/>}
+                    {params.card.typeLine ? TableLine("Type", params.card.typeLine) : <tr/>}
                 </tbody>
             </table>
         </div>
