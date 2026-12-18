@@ -10,31 +10,35 @@ import { JSX } from "react";
 export async function AmountCardListElement(props: {card: Card, amount: number, deck: Deck, zone: string, cardSelection:CardSelection}): Promise<JSX.Element> {
     "use server";
 
-    async function set4 (event) {
+    async function set4 () {
         "use server";
-        addCardToDeck(props.deck.id, props.card.set, props.card.cardNumber, 4 - props.amount, props.zone);
+        if (props.deck.id)
+            addCardToDeck(props.deck.id, props.card.set, props.card.cardNumber, 4 - props.amount, props.zone);
         refresh();
     }
 
-    async function minus1 (event) {
+    async function minus1 () {
         "use server";
-        removeCardFromDeck(props.deck.id, props.card.set, props.card.cardNumber, 1, props.zone);
+        if (props.deck.id)
+            removeCardFromDeck(props.deck.id, props.card.set, props.card.cardNumber, 1, props.zone);
         refresh();
     }
 
-    async function plus1 (event) {
+    async function plus1 () {
         "use server";
-        addCardToDeck(props.deck.id, props.card.set, props.card.cardNumber, 1, props.zone);
+        if (props.deck.id)
+            addCardToDeck(props.deck.id, props.card.set, props.card.cardNumber, 1, props.zone);
         refresh();
     }
 
-    async function deleteAll (event) {
+    async function deleteAll () {
         "use server";
-        removeCardFromDeck(props.deck.id, props.card.set, props.card.cardNumber, props.amount, props.zone);
+        if (props.deck.id)
+            removeCardFromDeck(props.deck.id, props.card.set, props.card.cardNumber, props.amount, props.zone);
         refresh();
     }
 
-    async function selectCard (event) {
+    async function selectCard () {
         "use server";
         setCardSelection({
             zone: props.zone,

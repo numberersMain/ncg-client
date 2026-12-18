@@ -49,6 +49,7 @@ export async function loadDecks():Promise<Deck[]> {
             return response.data;
         } catch (error) {
             handleAxiosError(error);
+            return [];
         }
     } else {
         throw notLoggedIn;
@@ -63,6 +64,21 @@ export async function loadDeck(id:string):Promise<Deck> {
             return response.data;
         } catch (error) {
             handleAxiosError(error);
+            return new Deck("XXX");
+        }
+    } else {
+        throw notLoggedIn;
+    }
+}
+export async function createDeck(name:string):Promise<Deck> {
+    if (loginState.loggedIn) {
+        const path = serverUrl + "deck/create/" + encodeURI(name) + "/";
+        try {
+            const response:AxiosResponse = await axios.post(path, getToken());
+            return response.data;
+        } catch (error) {
+            handleAxiosError(error);
+            return new Deck("XXX");
         }
     } else {
         throw notLoggedIn;
@@ -75,6 +91,7 @@ export async function loadSets():Promise<Set[]> {
             return response.data;
         } catch (error) {
             handleAxiosError(error);
+            return [];
         }
     } else {
         throw notLoggedIn;
@@ -87,6 +104,7 @@ export async function loadSet(set:string):Promise<Set> {
             return response.data;
         } catch (error) {
             handleAxiosError(error);
+            return new Set("XXX");
         }
     } else {
         throw notLoggedIn;
@@ -99,6 +117,7 @@ export async function loadCardsFromSet(set:string):Promise<Card[]> {
             return response.data;
         } catch (error) {
             handleAxiosError(error);
+            return [];
         }
     } else {
         throw notLoggedIn;
@@ -111,6 +130,7 @@ export async function loadCard(set:string, card:string):Promise<Card> {
             return response.data;
         } catch (error) {
             handleAxiosError(error);
+            return new Card("XXX", "XXX");
         }
     } else {
         throw notLoggedIn;
@@ -125,6 +145,7 @@ export async function addCardToDeck(deck:string, set:string, card:string, amount
             return response.data;
         } catch (error) {
             handleAxiosError(error);
+            return "";
         }
     } else {
         throw notLoggedIn;
@@ -139,6 +160,7 @@ export async function removeCardFromDeck(deck:string, set:string, card:string, a
             return response.data;
         } catch (error) {
             handleAxiosError(error);
+            return "";
         }
     } else {
         throw notLoggedIn;
@@ -153,6 +175,7 @@ export async function uploadImage(set:string, card:string, image:ArrayBuffer):Pr
             return response.data;
         } catch (error) {
             handleAxiosError(error);
+            return "";
         }
     } else {
         throw notLoggedIn;

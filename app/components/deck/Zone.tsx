@@ -13,14 +13,16 @@ async function CardWithAmountDisplay(params: {cwa:CardIdentityWithAmount, deck:D
 }
 
 
-export default async function Zone(params: {name:string, cwas:CardIdentityWithAmount[], deck:Deck, zone:string, cardSelection:CardSelection}):JSX.Element {
+export default async function Zone(params: {name:string, cwas:CardIdentityWithAmount[], deck:Deck, zone:string, cardSelection:CardSelection}):Promise<JSX.Element> {
     "use server";
 
-    async function move1(event) {
+    async function move1() {
         "use server";
-        removeCardFromDeck(params.deck.id, params.cardSelection?.set, params.cardSelection?.card, 1, params.cardSelection?.zone);
-        addCardToDeck(params.deck.id, params.cardSelection?.set, params.cardSelection?.card, 1, params.zone);
-        setCardSelection(undefined);
+        if (params.deck.id && params.cardSelection) {
+            removeCardFromDeck(params.deck.id, params.cardSelection.set, params.cardSelection.card, 1, params.cardSelection?.zone);
+            addCardToDeck(params.deck.id, params.cardSelection.set, params.cardSelection.card, 1, params.zone);
+            setCardSelection(undefined);
+        }
         refresh();
     }
 

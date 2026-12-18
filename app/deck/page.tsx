@@ -12,3 +12,5 @@ export default function Home() {
     {DeckList()}
   </div>;
 }
+
+export const instant = false;

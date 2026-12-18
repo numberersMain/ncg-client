@@ -1,5 +1,5 @@
-import { Entity } from "./entity.ts";
-import type User from "./user.ts";
+import { Entity } from "./entity";
+import type User from "./user";
 
 export default class Blog<T extends Entity> extends Entity {
     description:string = "NO DESCRIPTION ENTERED YET";

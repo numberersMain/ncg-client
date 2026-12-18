@@ -35,7 +35,7 @@ export default async function Page({
       const setObj:Set = await loadSet((await params).set);
       h1content = <h1><a href="/set">⬅️</a> {setObj.name} ({setObj.code})</h1>
       const cards:Card[] = await loadCardsFromSet((await params).set);
-      var deck:Deck;
+      var deck:Deck | undefined = undefined;
       try {
         deck = await loadDeck(deckName);
       } catch (error) {

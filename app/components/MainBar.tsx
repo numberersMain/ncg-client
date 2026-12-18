@@ -6,7 +6,10 @@ import { refresh } from "next/cache";
 
 async function submitLogin(formData:FormData) {
     'use server'
-    await login(formData.get("username").toString(), formData.get("password").toString());
+    const username = formData.get("username");
+    const password = formData.get("password");
+    if (username && password)
+        await login(username.toString(), password.toString());
     refresh();
 }
 

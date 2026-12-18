@@ -1,4 +1,4 @@
-import { Entity } from "./entity.ts";
+import { Entity } from "./entity";
 
 export type UserSettings = {
     accentColor:string;

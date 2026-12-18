@@ -1,6 +1,6 @@
 import { Set } from "@/app/types/set";
 
-export function SetDataTable(setObj: Set) {
+export function SetDataTable(setObj: any) {
     return <table>
         <thead>
             <tr>

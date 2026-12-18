@@ -3,6 +3,7 @@ import { loadDecks, loginState } from "@/app/web";
 import { Deck } from "@/app/types/deck";
 import DeckListElement from "./DeckListElement";
 import { connection } from "next/server";
+import CreateDeckWithName from "./CreateDeckWithName";
 
 export default async function DeckList():Promise<JSX.Element> {
     await connection();
@@ -19,6 +20,7 @@ export default async function DeckList():Promise<JSX.Element> {
     }
     return <div className="list decks">
             <h1>Decks</h1>
+            <CreateDeckWithName/>
             {deckList}
         </div>
 }

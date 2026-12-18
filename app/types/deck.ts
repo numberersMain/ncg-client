@@ -1,10 +1,5 @@
-import { instance } from "../persistance/persistance.ts";
-import { type CardIdentity, type CardIdentityWithAmount } from "./card.ts";
-import { Entity } from "./entity.ts";
-
-export function deckExists(id:string):boolean {
-    return instance.existsDeck(id);
-}
+import { type CardIdentity, type CardIdentityWithAmount } from "./card";
+import { Entity } from "./entity";
 
 export type DeckZone = "main" | "side" | "cmdr" | "cmp";
 

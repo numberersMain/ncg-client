@@ -13,7 +13,9 @@ export async function CardListElement(props: {card: Card, deck?:Deck}): Promise<
     const addToDeck = async (event:any):Promise<void> => {
         "use server";
         console.log(props.card.name);
-        addCardToDeck(props.deck?.id, props.card.set, props.card.cardNumber, 1, "main");
+        const deck = props.deck;
+        if (deck && deck.id)
+            addCardToDeck(deck.id, props.card.set, props.card.cardNumber, 1, "main");
     };
     _deck = props.deck;
     return <li key={props.card.id} className="cardListEntry">

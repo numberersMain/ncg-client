@@ -1,9 +1,4 @@
-import { instance } from "../persistance/persistance.ts";
-import { Entity } from "./entity.ts";
-
-export function setExists(code:string):boolean {
-    return instance.existsSet(code);
-}
+import { Entity } from "./entity";
 
 type icontype = "svg" | "png" | "mse-symbol" | undefined
 export class SetIcon {
